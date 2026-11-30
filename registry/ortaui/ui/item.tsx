@@ -41,9 +41,9 @@ const itemVariants = cva(
         outline: "border-border [&:is(a,button)]:hover:bg-default-hover",
         muted:
           "border-transparent bg-surface-secondary [&:is(a,button)]:hover:bg-default-hover",
-        /** Lifted off a grey area like a card: white fill and the card shadow. */
+        /** Selected or lifted row: the segment fill (white with the card shadow in light, the lightest step in dark), always above hover. */
         raised:
-          "border-transparent bg-surface text-surface-foreground shadow-surface",
+          "border-transparent bg-segment text-segment-foreground shadow-surface",
       },
       size: {
         default: "px-4 py-3",
