@@ -1,0 +1,1320 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "ortaui",
+  "homepage": "https://orta.roxxel.me",
+  "items": [
+    {
+      "name": "base",
+      "type": "registry:style",
+      "extends": "none",
+      "title": "Base",
+      "description": "Ortaui foundations: shadcn radius scale, tw-animate-css, the ease-out-soft easing, base layer rules, reduced-motion rule. Required by every component.",
+      "cssVars": {
+        "theme": {
+          "radius-sm": "calc(var(--radius) * 0.6)",
+          "radius-md": "calc(var(--radius) * 0.8)",
+          "radius-lg": "var(--radius)",
+          "radius-xl": "calc(var(--radius) * 1.4)",
+          "radius-2xl": "calc(var(--radius) * 1.8)",
+          "radius-3xl": "calc(var(--radius) * 2.2)",
+          "radius-full": "calc(var(--radius) * 9999)",
+          "radius-4xl": "calc(var(--radius) * 2.6)",
+          "ease-out-soft": "cubic-bezier(0.2, 0.8, 0.2, 1)"
+        },
+        "light": {
+          "radius": "0.625rem"
+        }
+      },
+      "css": {
+        "@import \"tw-animate-css\"": {},
+        "@import \"shadcn/tailwind.css\"": {},
+        "@keyframes progress-indeterminate": {
+          "from": {
+            "transform": "translateX(-100%)"
+          },
+          "to": {
+            "transform": "translateX(250%)"
+          }
+        },
+        "@keyframes spinner-fade": {
+          "0%": {
+            "opacity": "0.85"
+          },
+          "50%": {
+            "opacity": "0.25"
+          },
+          "100%": {
+            "opacity": "0.25"
+          }
+        },
+        "@layer base": {
+          "*": {
+            "@apply border-border outline-focus": {}
+          },
+          "body": {
+            "@apply bg-background text-foreground": {}
+          }
+        },
+        "[data-sonner-toast]": {
+          "transition": "transform 200ms var(--ease-out-soft), opacity 200ms, height 200ms, box-shadow 200ms !important"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "*, ::before, ::after": {
+            "transition": "none !important",
+            "animation": "none !important"
+          }
+        }
+      },
+      "dependencies": ["tw-animate-css", "shadcn"]
+    },
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Theme",
+      "description": "Quiet colours: background/surface/overlay/field/default tokens (light and dark), status colours, chart-1..5 and warning. shadcn names (card, popover, muted, accent, ...) are kept as aliases.",
+      "cssVars": {
+        "theme": {
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "color-surface": "var(--surface)",
+          "color-surface-foreground": "var(--surface-foreground)",
+          "color-surface-secondary": "var(--surface-secondary)",
+          "color-surface-secondary-foreground": "var(--surface-secondary-foreground)",
+          "color-surface-tertiary": "var(--surface-tertiary)",
+          "color-surface-tertiary-foreground": "var(--surface-tertiary-foreground)",
+          "color-overlay": "var(--overlay)",
+          "color-overlay-foreground": "var(--overlay-foreground)",
+          "color-backdrop": "var(--backdrop)",
+          "color-default": "var(--default)",
+          "color-default-foreground": "var(--default-foreground)",
+          "color-default-hover": "var(--default-hover)",
+          "color-segment": "var(--segment)",
+          "color-segment-foreground": "var(--segment-foreground)",
+          "color-field": "var(--field)",
+          "color-field-foreground": "var(--field-foreground)",
+          "color-field-hover": "var(--field-hover)",
+          "color-field-focus": "var(--field-focus)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-border": "var(--border)",
+          "color-separator": "var(--separator)",
+          "color-focus": "var(--focus)",
+          "color-primary": "var(--primary)",
+          "color-primary-foreground": "var(--primary-foreground)",
+          "color-destructive": "var(--destructive)",
+          "color-warning": "var(--warning)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-chart-1": "var(--chart-1)",
+          "color-chart-2": "var(--chart-2)",
+          "color-chart-3": "var(--chart-3)",
+          "color-chart-4": "var(--chart-4)",
+          "color-chart-5": "var(--chart-5)",
+          "color-card": "var(--card)",
+          "color-card-foreground": "var(--card-foreground)",
+          "color-popover": "var(--popover)",
+          "color-popover-foreground": "var(--popover-foreground)",
+          "color-secondary": "var(--secondary)",
+          "color-secondary-foreground": "var(--secondary-foreground)",
+          "color-muted": "var(--muted)",
+          "color-accent": "var(--accent)",
+          "color-accent-foreground": "var(--accent-foreground)",
+          "color-input": "var(--input)",
+          "color-ring": "var(--ring)",
+          "color-sidebar": "var(--sidebar)",
+          "color-sidebar-foreground": "var(--sidebar-foreground)",
+          "color-sidebar-primary": "var(--sidebar-primary)",
+          "color-sidebar-primary-foreground": "var(--sidebar-primary-foreground)",
+          "color-sidebar-accent": "var(--sidebar-accent)",
+          "color-sidebar-accent-foreground": "var(--sidebar-accent-foreground)",
+          "color-sidebar-border": "var(--sidebar-border)",
+          "color-sidebar-ring": "var(--sidebar-ring)",
+          "shadow-surface": "var(--surface-shadow)",
+          "shadow-overlay": "var(--overlay-shadow)"
+        },
+        "light": {
+          "background": "#f5f5f5",
+          "foreground": "#23222a",
+          "muted-foreground": "#686573",
+          "surface": "#ffffff",
+          "surface-foreground": "var(--foreground)",
+          "surface-secondary": "#efefef",
+          "surface-secondary-foreground": "var(--foreground)",
+          "surface-tertiary": "#eaeaea",
+          "surface-tertiary-foreground": "var(--foreground)",
+          "overlay": "#ffffff",
+          "overlay-foreground": "var(--foreground)",
+          "backdrop": "#f5f5f5f0",
+          "default": "#23222a0f",
+          "default-foreground": "var(--foreground)",
+          "default-hover": "#23222a17",
+          "segment": "#ffffff",
+          "segment-foreground": "var(--foreground)",
+          "field": "#23222a0a",
+          "field-foreground": "var(--foreground)",
+          "field-hover": "#23222a0f",
+          "field-focus": "#ffffff",
+          "border": "#23222a21",
+          "separator": "#23222a14",
+          "focus": "#23222a",
+          "surface-shadow": "0 1px 2px rgb(0 0 0 / 0.03), 0 4px 12px -2px rgb(0 0 0 / 0.04), 0 12px 32px -8px rgb(0 0 0 / 0.03)",
+          "overlay-shadow": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+          "primary": "#23222a",
+          "primary-foreground": "#ffffff",
+          "destructive": "#c4261d",
+          "chart-1": "#3548fe",
+          "chart-2": "#0e9f8e",
+          "chart-3": "#e0951a",
+          "chart-4": "#c43d8f",
+          "chart-5": "#6b6978",
+          "warning": "#8a5a00",
+          "warning-foreground": "#ffffff",
+          "card": "var(--surface)",
+          "card-foreground": "var(--surface-foreground)",
+          "popover": "var(--overlay)",
+          "popover-foreground": "var(--overlay-foreground)",
+          "muted": "var(--surface-secondary)",
+          "secondary": "var(--default)",
+          "secondary-foreground": "var(--default-foreground)",
+          "accent": "var(--default-hover)",
+          "accent-foreground": "var(--foreground)",
+          "input": "var(--border)",
+          "ring": "var(--focus)",
+          "sidebar": "var(--background)",
+          "sidebar-foreground": "var(--foreground)",
+          "sidebar-primary": "var(--primary)",
+          "sidebar-primary-foreground": "var(--primary-foreground)",
+          "sidebar-accent": "var(--default-hover)",
+          "sidebar-accent-foreground": "var(--foreground)",
+          "sidebar-border": "var(--border)",
+          "sidebar-ring": "var(--focus)"
+        },
+        "dark": {
+          "background": "#121212",
+          "foreground": "#eeeeee",
+          "muted-foreground": "#999999",
+          "surface": "#1c1c1c",
+          "surface-foreground": "var(--foreground)",
+          "surface-secondary": "#232323",
+          "surface-secondary-foreground": "var(--foreground)",
+          "surface-tertiary": "#272727",
+          "surface-tertiary-foreground": "var(--foreground)",
+          "overlay": "#1c1c1c",
+          "overlay-foreground": "var(--foreground)",
+          "backdrop": "#121212f0",
+          "default": "#ffffff14",
+          "default-foreground": "var(--foreground)",
+          "default-hover": "#ffffff1f",
+          "segment": "#474747",
+          "segment-foreground": "var(--foreground)",
+          "field": "#ffffff0d",
+          "field-foreground": "var(--foreground)",
+          "field-hover": "#ffffff12",
+          "field-focus": "#1c1c1c",
+          "border": "#292929",
+          "separator": "#222222",
+          "focus": "#eeeeee",
+          "surface-shadow": "0 0 0 0 transparent",
+          "overlay-shadow": "inset 0 0 0 1px #ffffff14",
+          "primary": "#eeeeee",
+          "primary-foreground": "#141414",
+          "destructive": "#ff8a80",
+          "chart-1": "#8f9bff",
+          "chart-2": "#3fcfbd",
+          "chart-3": "#f0c058",
+          "chart-4": "#ee7ab8",
+          "chart-5": "#9a98a6",
+          "warning": "#f0c058",
+          "warning-foreground": "#141414",
+          "card": "var(--surface)",
+          "card-foreground": "var(--surface-foreground)",
+          "popover": "var(--overlay)",
+          "popover-foreground": "var(--overlay-foreground)",
+          "muted": "var(--surface-secondary)",
+          "secondary": "var(--default)",
+          "secondary-foreground": "var(--default-foreground)",
+          "accent": "var(--default-hover)",
+          "accent-foreground": "var(--foreground)",
+          "input": "var(--border)",
+          "ring": "var(--focus)",
+          "sidebar": "var(--background)",
+          "sidebar-foreground": "var(--foreground)",
+          "sidebar-primary": "var(--primary)",
+          "sidebar-primary-foreground": "var(--primary-foreground)",
+          "sidebar-accent": "var(--default-hover)",
+          "sidebar-accent-foreground": "var(--foreground)",
+          "sidebar-border": "var(--border)",
+          "sidebar-ring": "var(--focus)"
+        }
+      }
+    },
+    {
+      "name": "style",
+      "type": "registry:style",
+      "extends": "none",
+      "title": "Style",
+      "description": "The full Ortaui style: base + theme + utils.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": ["@ortaui/base", "@ortaui/theme", "@ortaui/utils"]
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "cn(): clsx + tailwind-merge.",
+      "files": [
+        {
+          "path": "registry/ortaui/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "dependencies": ["clsx", "tailwind-merge"]
+    },
+    {
+      "name": "motion",
+      "type": "registry:lib",
+      "title": "Motion",
+      "description": "Easing and duration constants matching the ease-out-soft token and the Tailwind duration-* utilities Ortaui uses, plus prefersReducedMotion().",
+      "files": [
+        {
+          "path": "registry/ortaui/lib/motion.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "surface-look",
+      "type": "registry:lib",
+      "title": "Surface look",
+      "description": "Class constants and the surface prop helper that let filled controls adapt to the panel they sit on.",
+      "files": [
+        {
+          "path": "registry/ortaui/lib/surface-look.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-sliding-highlight",
+      "type": "registry:hook",
+      "title": "useSlidingHighlight",
+      "description": "One highlight element that slides between items of a list.",
+      "files": [
+        {
+          "path": "registry/ortaui/hooks/use-sliding-highlight.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Displays a button or a component that looks like a button.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/surface-look"
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A text field for forms and user input.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/surface-look"
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Displays a form textarea or a component that looks like a textarea.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/surface-look"
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Renders an accessible label associated with controls.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Combine labels, controls and help text to compose accessible form fields.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils", "@ortaui/label"]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Displays a list of options for the user to pick from, triggered by a button.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "@tabler/icons-react"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/use-sliding-highlight",
+        "@ortaui/surface-look"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A control that allows the user to toggle between checked and not checked.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "@tabler/icons-react"],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "A set of checkable buttons where no more than one can be checked at a time.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "A control that allows the user to toggle between on and off.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "An input where the user selects a value from within a given range.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A window overlaid on the primary window, rendering the content underneath inert.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "@tabler/icons-react"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/button"
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "A modal dialog that interrupts the user with important content and expects a response.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/button"
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Extends the Dialog component to display content that complements the main content of the screen.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/button"
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel that slides in from the edge of the screen and can be swiped away.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Displays rich content in a portal, triggered by a button.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A popup that displays information related to an element when it receives keyboard focus or the mouse hovers over it.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "For sighted users to preview content available behind a link.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Displays a menu to the user, such as a set of actions or functions, triggered by a button.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "@tabler/icons-react"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/use-sliding-highlight"
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "Displays a menu of actions triggered by a right click.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "@tabler/icons-react"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/use-sliding-highlight"
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/dropdown-menu"
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "Command menu for search and quick actions.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@tabler/icons-react"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/use-sliding-highlight",
+        "@ortaui/dialog"
+      ]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "title": "Sonner",
+      "description": "A succinct message that is displayed temporarily.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/sonner.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["sonner", "@tabler/icons-react"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/spinner"
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "A set of layered sections of content, known as tab panels, that are displayed one at a time.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/use-sliding-highlight",
+        "@ortaui/surface-look"
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A two-state button that can be either on or off.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "A set of two-state buttons that can be toggled on or off.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/use-sliding-highlight",
+        "@ortaui/surface-look"
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "A vertically stacked set of interactive headings that each reveal a section of content.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "@tabler/icons-react"],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "An interactive component that expands and collapses a panel.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Displays a card with header, content and footer.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Displays a badge or a component that looks like a badge.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/surface-look"
+      ]
+    },
+    {
+      "name": "chip",
+      "type": "registry:ui",
+      "title": "Chip",
+      "description": "A compact label for filters and tags that can be toggled or removed.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/chip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@tabler/icons-react"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/surface-look"
+      ]
+    },
+    {
+      "name": "surface",
+      "type": "registry:ui",
+      "title": "Surface",
+      "description": "A panel that sets the background for the controls inside it.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/surface.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "An image element with a fallback for representing the user.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Displays a callout for user attention.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Displays the path to the current resource using a hierarchy of links.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "@tabler/icons-react"],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Pagination with page navigation, next and previous links.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@tabler/icons-react"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/button"
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "A collection of links for navigating websites.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/use-sliding-highlight"
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Displays rows of data in a table.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Use to show a placeholder while content is loading.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "An indicator that can be used to show a loading state.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@tabler/icons-react"],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Displays an indicator showing the completion progress of a task.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/surface-look"
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Visually or semantically separates content.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "Augments native scroll functionality for custom, cross-browser styling.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Displays textual user input from the keyboard.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/surface-look"
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "Displays an empty state.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "A versatile row for displaying content with media, title, description and actions.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/item.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/separator"
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "A container that groups related buttons together with consistent styling.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/separator"
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "Add addons, buttons and helper content to inputs.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/button",
+        "@ortaui/input",
+        "@ortaui/textarea",
+        "@ortaui/surface-look"
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "An accessible one-time password input with copy-paste support.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/surface-look"
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect Ratio",
+      "description": "Displays content within a desired ratio.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/aspect-ratio.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A calendar that allows users to select a date or a range of dates.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["react-day-picker", "@tabler/icons-react"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/button"
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "A date picker with single and range selection.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["react-day-picker", "@tabler/icons-react"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/popover",
+        "@ortaui/calendar",
+        "@ortaui/surface-look"
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "A carousel with motion and swipe built using Embla.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["embla-carousel-react", "@tabler/icons-react"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/button"
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Accessible resizable panel groups and layouts with keyboard support.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["react-resizable-panels", "@tabler/icons-react"],
+      "registryDependencies": ["@ortaui/base", "@ortaui/utils"]
+    },
+    {
+      "name": "lightbox",
+      "type": "registry:ui",
+      "title": "Lightbox",
+      "description": "Displays images full screen with navigation between them.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/lightbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "@tabler/icons-react"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/button",
+        "@ortaui/dialog"
+      ]
+    },
+    {
+      "name": "app-bar",
+      "type": "registry:ui",
+      "title": "App Bar",
+      "description": "A top bar for an app or site with logo, navigation, search and actions.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/app-bar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "@tabler/icons-react"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/button",
+        "@ortaui/sheet",
+        "@ortaui/use-sliding-highlight"
+      ]
+    },
+    {
+      "name": "search-input",
+      "type": "registry:ui",
+      "title": "Search Input",
+      "description": "A search field with a clear button and an optional shortcut hint.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/search-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@tabler/icons-react"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/input-group",
+        "@ortaui/kbd",
+        "@ortaui/surface-look"
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Autocomplete input with a list of suggestions.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "@tabler/icons-react"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/input-group",
+        "@ortaui/use-sliding-highlight",
+        "@ortaui/surface-look"
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native Select",
+      "description": "A styled native HTML select element.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/native-select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@tabler/icons-react"],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/surface-look"
+      ]
+    },
+    {
+      "name": "direction",
+      "type": "registry:ui",
+      "title": "Direction",
+      "description": "A provider component that sets the text direction for your application.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/direction.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@ortaui/base"]
+    },
+    {
+      "name": "use-mobile",
+      "type": "registry:hook",
+      "title": "useIsMobile",
+      "description": "True under the md breakpoint (768px).",
+      "files": [
+        {
+          "path": "registry/ortaui/hooks/use-mobile.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "A composable, themeable and customizable sidebar component.",
+      "files": [
+        {
+          "path": "registry/ortaui/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "@ortaui/base",
+        "@ortaui/utils",
+        "@ortaui/button",
+        "@ortaui/input",
+        "@ortaui/separator",
+        "@ortaui/sheet",
+        "@ortaui/skeleton",
+        "@ortaui/tooltip",
+        "@ortaui/use-mobile",
+        "@ortaui/use-sliding-highlight"
+      ]
+    }
+  ]
+}
