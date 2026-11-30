@@ -1,11 +1,36 @@
 export type Folder = "inbox" | "drafts" | "sent" | "archive" | "spam" | "trash";
 export type LabelId = "product" | "design" | "billing" | "personal";
 
-export const LABELS: { id: LabelId; name: string; dot: string }[] = [
-  { id: "product", name: "Product", dot: "bg-blue-500" },
-  { id: "design", name: "Design", dot: "bg-fuchsia-500" },
-  { id: "billing", name: "Billing", dot: "bg-amber-500" },
-  { id: "personal", name: "Personal", dot: "bg-emerald-500" },
+export const LABELS: {
+  id: LabelId;
+  name: string;
+  dot: string;
+  color: string;
+}[] = [
+  {
+    id: "product",
+    name: "Product",
+    dot: "bg-blue-500",
+    color: "var(--color-blue-500)",
+  },
+  {
+    id: "design",
+    name: "Design",
+    dot: "bg-fuchsia-500",
+    color: "var(--color-fuchsia-500)",
+  },
+  {
+    id: "billing",
+    name: "Billing",
+    dot: "bg-amber-500",
+    color: "var(--color-amber-500)",
+  },
+  {
+    id: "personal",
+    name: "Personal",
+    dot: "bg-emerald-500",
+    color: "var(--color-emerald-500)",
+  },
 ];
 
 export const ACCOUNTS = [

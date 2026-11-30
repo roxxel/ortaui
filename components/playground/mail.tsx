@@ -412,8 +412,11 @@ function MessageList({
                   <ItemFooter>
                     <div className="flex flex-wrap gap-1.5">
                       {m.labels.map((id) => (
-                        <Badge key={id} variant="outline">
-                          <Dot className={labelOf(id).dot} />
+                        <Badge
+                          key={id}
+                          variant="soft"
+                          accent={labelOf(id).color}
+                        >
                           {labelOf(id).name}
                         </Badge>
                       ))}
@@ -641,8 +644,7 @@ function ReadingPane({
               {message.labels.length > 0 ? (
                 <div className="flex flex-wrap gap-1.5">
                   {message.labels.map((id) => (
-                    <Badge key={id} variant="outline">
-                      <Dot className={labelOf(id).dot} />
+                    <Badge key={id} variant="soft" accent={labelOf(id).color}>
                       {labelOf(id).name}
                     </Badge>
                   ))}
