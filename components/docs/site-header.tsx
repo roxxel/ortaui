@@ -13,9 +13,9 @@ export function SiteHeader() {
         <MobileNav groups={navGroups} />
         <Link
           href="/"
-          className="flex items-center gap-2 font-medium text-lg tracking-tight"
+          className="flex items-center gap-1.5 font-semibold text-lg tracking-tight"
         >
-          <OrtaMark className="size-6 text-primary" />
+          <OrtaMark className="size-5 text-primary" />
           ortaui
         </Link>
         <TopNav />
