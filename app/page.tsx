@@ -5,10 +5,24 @@ import { ComponentIndex } from "@/components/docs/component-index";
 import { CopyCommand } from "@/components/docs/copy-command";
 import { SiteHeader } from "@/components/docs/site-header";
 import { docs } from "@/content/components";
+import { site } from "@/content/site";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: site.name,
+  url: site.url,
+  description: site.description,
+};
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD built from constants
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <SiteHeader />
       <main className="mx-auto grid w-full max-w-5xl gap-20 px-4 pt-20 pb-24 md:px-6 md:pt-28">
         <section className="grid justify-items-center gap-6 text-center">

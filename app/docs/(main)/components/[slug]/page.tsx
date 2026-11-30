@@ -7,6 +7,7 @@ import { Pager } from "@/components/docs/pager";
 import { DocHeading, PropsTable } from "@/components/docs/preview";
 import { docs } from "@/content/components";
 import { groupOf } from "@/content/nav";
+import { pageMetadata } from "@/content/site";
 
 type Params = { slug: string };
 
@@ -21,7 +22,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const doc = docs.find((d) => d.slug === slug);
-  return { title: doc?.title, description: doc?.description };
+  if (!doc) return {};
+  return pageMetadata({
+    title: doc.title,
+    description: `${doc.description} An accessible ${doc.title} component for shadcn, built on Base UI.`,
+    path: `/docs/components/${doc.slug}`,
+  });
 }
 
 export default async function ComponentPage({

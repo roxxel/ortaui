@@ -4,8 +4,13 @@ import { ComponentIndex } from "@/components/docs/component-index";
 import { PageHeader } from "@/components/docs/page-header";
 import { Pager } from "@/components/docs/pager";
 import { docs } from "@/content/components";
+import { pageMetadata } from "@/content/site";
 
-export const metadata: Metadata = { title: "Components" };
+export const metadata: Metadata = pageMetadata({
+  title: "Components",
+  description: `All ${docs.length} ortaui components for shadcn, built on Base UI, with install commands, live examples and props.`,
+  path: "/docs/components",
+});
 
 export default function ComponentsPage() {
   return (

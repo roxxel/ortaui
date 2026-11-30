@@ -4,8 +4,14 @@ import { CopyCommand } from "@/components/docs/copy-command";
 import { PageHeader } from "@/components/docs/page-header";
 import { Pager } from "@/components/docs/pager";
 import { DocHeading } from "@/components/docs/preview";
+import { pageMetadata } from "@/content/site";
 
-export const metadata: Metadata = { title: "Introduction" };
+export const metadata: Metadata = pageMetadata({
+  title: "Introduction",
+  description:
+    "Get started with ortaui: add the registry to components.json and install quiet, accessible shadcn components built on Base UI.",
+  path: "/docs",
+});
 
 const registry = `{
   "registries": {

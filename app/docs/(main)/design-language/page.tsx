@@ -3,9 +3,15 @@ import { PageHeader } from "@/components/docs/page-header";
 import { Pager } from "@/components/docs/pager";
 import { DocHeading, Preview } from "@/components/docs/preview";
 import { ControlsDemo } from "@/components/docs/surface-demos";
+import { pageMetadata } from "@/content/site";
 import { Surface } from "@/registry/ortaui/ui/surface";
 
-export const metadata: Metadata = { title: "Design language" };
+export const metadata: Metadata = pageMetadata({
+  title: "Design language",
+  description:
+    "The ortaui design language: neutral colours, soft surfaces, radius from square to pill and calm motion, as shadcn-compatible CSS variables.",
+  path: "/docs/design-language",
+});
 
 const colors = [
   ["background", "bg-background", "page"],
