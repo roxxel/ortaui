@@ -384,17 +384,37 @@ function SidebarSeparator({
   );
 }
 
-function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
+/** Scrolling body of the sidebar. Owns the menu pills, so they slide across groups. */
+function SidebarContent({
+  className,
+  ref,
+  onPointerOver,
+  onPointerLeave,
+  onFocus,
+  onBlur,
+  children,
+  ...props
+}: React.ComponentProps<"div">) {
+  const pills = useMenuPills<HTMLDivElement>(ref, {
+    onPointerOver,
+    onPointerLeave,
+    onFocus,
+    onBlur,
+  });
   return (
     <div
       data-slot="sidebar-content"
       data-sidebar="content"
+      {...props}
+      {...pills.props}
       className={cn(
-        "flex min-h-0 flex-1 flex-col gap-1 overflow-auto [scrollbar-width:none] group-data-[collapsible=icon]:overflow-hidden [&::-webkit-scrollbar]:hidden",
+        "relative flex min-h-0 flex-1 flex-col gap-1 overflow-auto [scrollbar-width:none] group-data-[collapsible=icon]:overflow-hidden [&::-webkit-scrollbar]:hidden",
         className,
       )}
-      {...props}
-    />
+    >
+      {pills.pills}
+      <MenuPillsScope value={true}>{children}</MenuPillsScope>
+    </div>
   );
 }
 
@@ -480,27 +500,34 @@ const MENU_ACTIVE =
 const isShown = (el: HTMLElement | null): el is HTMLElement =>
   !!el && el.isConnected && el.getClientRects().length > 0;
 
-/**
- * A list of menu items with two sliding pills: one follows hover and keyboard
- * focus, one rests on the active item (`data-active`). Both span sub-menus too.
- */
 /** Forward `node` to a ref prop (outside the component, so the compiler doesn't see a prop mutation). */
 function assignRef<T>(ref: React.Ref<T> | undefined, node: T | null) {
   if (typeof ref === "function") ref(node);
   else if (ref) ref.current = node;
 }
 
-function SidebarMenu({
-  className,
-  children,
-  ref,
-  onPointerOver,
-  onPointerLeave,
-  onFocus,
-  onBlur,
-  ...props
-}: React.ComponentProps<"ul">) {
-  const listRef = React.useRef<HTMLUListElement | null>(null);
+/** Set when an ancestor (SidebarContent) owns the pills, so nested menus share them. */
+const MenuPillsScope = React.createContext(false);
+
+/** How long the hover pill waits on a non-item spot before fading. */
+const HOVER_IDLE_MS = 400;
+
+const PILL =
+  "pointer-events-none absolute top-0 left-0 h-0 w-0 rounded-xl opacity-0 transition-[transform,width,height,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]";
+
+/**
+ * Two sliding pills inside `container`: one follows hover and keyboard focus,
+ * one rests on the active item (`data-active`). They span every menu, group
+ * and sub-menu inside the container. Returns the handlers to spread on it.
+ */
+function useMenuPills<E extends HTMLElement>(
+  ref: React.Ref<E> | undefined,
+  handlers: Pick<
+    React.HTMLAttributes<E>,
+    "onPointerOver" | "onPointerLeave" | "onFocus" | "onBlur"
+  >,
+) {
+  const listRef = React.useRef<E | null>(null);
   const hoverHighlightRef = React.useRef<HTMLSpanElement | null>(null);
   const restHighlightRef = React.useRef<HTMLSpanElement | null>(null);
   const { moveTo: moveHover } = useSlidingHighlight({
@@ -515,7 +542,7 @@ function SidebarMenu({
   });
 
   const setRef = React.useCallback(
-    (node: HTMLUListElement | null) => {
+    (node: E | null) => {
       listRef.current = node;
       assignRef(ref, node);
     },
@@ -524,13 +551,19 @@ function SidebarMenu({
 
   // The item the hover pill is on, so layout changes can re-measure it.
   const hoverItem = React.useRef<HTMLElement | null>(null);
+  // Pending fade-out while the pointer rests between items.
+  const idleTimer = React.useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
   const setHover = React.useCallback(
     (item: HTMLElement | null) => {
+      clearTimeout(idleTimer.current);
       hoverItem.current = item;
       moveHover(item);
     },
     [moveHover],
   );
+  React.useEffect(() => () => clearTimeout(idleTimer.current), []);
 
   // Rest the indicator on the first visible active item (sub-menus can be closed or hidden).
   const syncRest = React.useCallback(
@@ -566,7 +599,7 @@ function SidebarMenu({
       ro.disconnect();
       ro.observe(el);
       for (const n of el.querySelectorAll<HTMLElement>(
-        `${MENU_ITEM}, [data-sidebar="menu-sub"]`,
+        `${MENU_ITEM}, [data-sidebar="menu"], [data-sidebar="menu-sub"], [data-sidebar="group"]`,
       ))
         ro.observe(n);
     };
@@ -585,13 +618,28 @@ function SidebarMenu({
       subtree: true,
     });
     // Width/height transitions end after the last resize frame; settle once more.
-    el.addEventListener("transitionend", relayout);
-    el.addEventListener("animationend", relayout);
+    const onEnd = (e: Event) => {
+      // Ignore the pills' own transitions, and paint-only ones (a hovered
+      // row's color): snapping on those makes the pill teleport mid-slide.
+      if (
+        e.target === hoverHighlightRef.current ||
+        e.target === restHighlightRef.current
+      )
+        return;
+      if (
+        e instanceof TransitionEvent &&
+        !/width|height|padding|margin|inset|top|left|grid/.test(e.propertyName)
+      )
+        return;
+      relayout();
+    };
+    el.addEventListener("transitionend", onEnd);
+    el.addEventListener("animationend", onEnd);
     return () => {
       ro?.disconnect();
       mo?.disconnect();
-      el.removeEventListener("transitionend", relayout);
-      el.removeEventListener("animationend", relayout);
+      el.removeEventListener("transitionend", onEnd);
+      el.removeEventListener("animationend", onEnd);
     };
   }, [relayout]);
 
@@ -602,52 +650,130 @@ function SidebarMenu({
     if (item && listRef.current?.contains(item)) setHover(item);
   };
 
+  // Pointer over a gap, label or separator: keep the pill briefly so it can
+  // glide to the next item, then fade it (back to a focused item, if any).
+  const idle = (container: E) => {
+    clearTimeout(idleTimer.current);
+    idleTimer.current = setTimeout(() => {
+      setHover(
+        container.querySelector<HTMLElement>(`:is(${MENU_ITEM}):focus-visible`),
+      );
+    }, HOVER_IDLE_MS);
+  };
+
+  const props = {
+    ref: setRef,
+    onPointerOver: (event: React.PointerEvent<E>) => {
+      handlers.onPointerOver?.(event);
+      if (event.pointerType === "touch") return;
+      const item = (event.target as HTMLElement).closest(MENU_ITEM);
+      if (item) follow(item);
+      else idle(event.currentTarget);
+    },
+    onPointerLeave: (event: React.PointerEvent<E>) => {
+      handlers.onPointerLeave?.(event);
+      const focused =
+        event.currentTarget.querySelector<HTMLElement>(
+          `:is(${MENU_ITEM}):focus-visible`,
+        ) ?? null;
+      setHover(focused);
+    },
+    onFocus: (event: React.FocusEvent<E>) => {
+      handlers.onFocus?.(event);
+      if (event.target.matches(":focus-visible")) follow(event.target);
+    },
+    onBlur: (event: React.FocusEvent<E>) => {
+      handlers.onBlur?.(event);
+      const next = event.relatedTarget as Node | null;
+      if (
+        !event.currentTarget.contains(next) &&
+        !event.currentTarget.matches(":hover")
+      )
+        setHover(null);
+    },
+  };
+
+  const pills = (
+    <>
+      <span
+        ref={restHighlightRef}
+        aria-hidden
+        data-slot="sidebar-menu-indicator"
+        className={cn(PILL, "bg-default-hover")}
+      />
+      <span
+        ref={hoverHighlightRef}
+        aria-hidden
+        data-slot="sidebar-menu-highlight"
+        className={cn(PILL, "bg-default-hover/60")}
+      />
+    </>
+  );
+
+  return { props, pills };
+}
+
+/**
+ * A list of menu items. Inside SidebarContent it shares that container's
+ * sliding pills, so they move between groups; elsewhere (header, footer) it
+ * owns its own pair.
+ */
+function SidebarMenu({
+  className,
+  ref,
+  onPointerOver,
+  onPointerLeave,
+  onFocus,
+  onBlur,
+  ...props
+}: React.ComponentProps<"ul">) {
+  const scoped = React.useContext(MenuPillsScope);
+  const handlers = { onPointerOver, onPointerLeave, onFocus, onBlur };
+  const classes = cn(
+    "relative flex w-full min-w-0 flex-col gap-0.5",
+    className,
+  );
+  if (scoped)
+    return (
+      <ul
+        ref={ref}
+        data-slot="sidebar-menu"
+        data-sidebar="menu"
+        className={classes}
+        {...handlers}
+        {...props}
+      />
+    );
+  return (
+    <OwnPillsMenu
+      className={classes}
+      ref={ref}
+      handlers={handlers}
+      {...props}
+    />
+  );
+}
+
+function OwnPillsMenu({
+  ref,
+  handlers,
+  children,
+  ...props
+}: React.ComponentProps<"ul"> & {
+  handlers: Parameters<typeof useMenuPills<HTMLUListElement>>[1];
+}) {
+  const pills = useMenuPills<HTMLUListElement>(ref, handlers);
   return (
     <ul
-      ref={setRef}
       data-slot="sidebar-menu"
       data-sidebar="menu"
-      className={cn("relative flex w-full min-w-0 flex-col gap-0.5", className)}
-      onPointerOver={(event) => {
-        onPointerOver?.(event);
-        if (event.pointerType !== "touch") follow(event.target);
-      }}
-      onPointerLeave={(event) => {
-        onPointerLeave?.(event);
-        const focused =
-          event.currentTarget.querySelector<HTMLElement>(
-            `:is(${MENU_ITEM}):focus-visible`,
-          ) ?? null;
-        setHover(focused);
-      }}
-      onFocus={(event) => {
-        onFocus?.(event);
-        if (event.target.matches(":focus-visible")) follow(event.target);
-      }}
-      onBlur={(event) => {
-        onBlur?.(event);
-        const next = event.relatedTarget as Node | null;
-        if (
-          !event.currentTarget.contains(next) &&
-          !event.currentTarget.matches(":hover")
-        )
-          setHover(null);
-      }}
       {...props}
+      {...pills.props}
     >
-      <li aria-hidden role="presentation" className="contents">
-        <span
-          ref={restHighlightRef}
-          data-slot="sidebar-menu-indicator"
-          className="pointer-events-none absolute top-0 left-0 h-0 w-0 rounded-xl bg-default-hover opacity-0 transition-[transform,width,height,opacity] duration-250 ease-out-soft"
-        />
-        <span
-          ref={hoverHighlightRef}
-          data-slot="sidebar-menu-highlight"
-          className="pointer-events-none absolute top-0 left-0 h-0 w-0 rounded-xl bg-default-hover/60 opacity-0 transition-[transform,width,height,opacity] duration-250 ease-out-soft"
-        />
+      <li role="presentation" className="contents">
+        {pills.pills}
       </li>
-      {children}
+      <MenuPillsScope value={true}>{children}</MenuPillsScope>
     </ul>
   );
 }
