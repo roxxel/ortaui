@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { ComponentIndex } from "@/components/docs/component-index";
 import { CopyCommand } from "@/components/docs/copy-command";
-import { SiteHeader } from "@/components/docs/site-chrome";
+import { SiteHeader } from "@/components/docs/site-header";
 import { docs } from "@/content/components";
 
 export default function Home() {

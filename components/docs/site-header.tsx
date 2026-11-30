@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GitHubLink } from "@/components/docs/github-link";
 import { OrtaMark } from "@/components/docs/orta-mark";
 import { DocsSearch } from "@/components/docs/search";
 import { MobileNav, TopNav } from "@/components/docs/site-nav";
@@ -21,6 +22,7 @@ export function SiteHeader() {
         <div className="ml-auto flex items-center gap-1">
           <DocsSearch groups={navGroups} />
           <ThemeToggle />
+          <GitHubLink />
         </div>
       </div>
     </header>
