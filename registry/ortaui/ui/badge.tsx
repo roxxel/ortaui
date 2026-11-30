@@ -1,6 +1,7 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
+import type * as React from "react";
 import {
   raisedBorderStatic,
   raisedFill,
@@ -23,6 +24,11 @@ const badgeVariants = cva(
         ],
         outline: "border border-border bg-transparent",
         primary: "bg-primary text-primary-foreground",
+        /** Accent fill; the text flips to near-black or white, whichever contrasts. */
+        solid:
+          "bg-(--badge-accent) text-[oklch(from_var(--badge-accent)_calc(0.18_+_clamp(0,(0.66_-_l)*1000,1)*0.82)_0_0)]",
+        /** Accent text on a tint of the accent; the text is darkened in light mode and lightened in dark mode for contrast. */
+        soft: "bg-[color-mix(in_oklab,var(--badge-accent)_16%,transparent)] text-[oklch(from_var(--badge-accent)_min(l,0.5)_c_h)] dark:text-[oklch(from_var(--badge-accent)_max(l,0.8)_c_h)]",
       },
     },
     defaultVariants: { variant: "neutral" },
@@ -32,19 +38,27 @@ const badgeVariants = cva(
 function Badge({
   className,
   variant,
+  accent,
   render,
   surface,
+  style,
   ...props
 }: useRender.ComponentProps<"span"> &
   VariantProps<typeof badgeVariants> & {
     /** Neutral only. Unset = auto (raised inside `[data-surface]`), "raised" forces it, "default" opts out. */
     surface?: SurfaceLook;
+    /** Solid and soft only: any CSS colour. Defaults to the theme primary. */
+    accent?: string;
   }) {
   return useRender({
     defaultTagName: "span",
     props: mergeProps<"span">(
       {
         className: cn(badgeVariants({ variant }), className),
+        style: {
+          "--badge-accent": accent ?? "var(--primary)",
+          ...style,
+        } as React.CSSProperties,
         ...surfaceLook(surface),
       },
       props,

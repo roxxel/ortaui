@@ -606,7 +606,10 @@ export const displayDocs: Doc[] = [
     slug: "badge",
     title: "Badge",
     description: "Displays a badge or a component that looks like a badge.",
-    notes: ["Use `overlay` on top of images and media."],
+    notes: [
+      "Use `overlay` on top of images and media.",
+      "Pass `accent` with `solid` or `soft` for tags and statuses in any colour.",
+    ],
     previews: (
       <>
         <Preview title="Variants">
@@ -616,6 +619,24 @@ export const displayDocs: Doc[] = [
           <div className="rounded-2xl bg-[linear-gradient(135deg,#3548fe,#8f9bff)] p-3">
             <Badge variant="overlay">overlay</Badge>
           </div>
+        </Preview>
+        <Preview title="Accent: solid and soft" className="grid gap-3">
+          {(["solid", "soft"] as const).map((v) => (
+            <div key={v} className="flex flex-wrap gap-2">
+              <Badge variant={v}>primary</Badge>
+              {[
+                ["#3548fe", "blue"],
+                ["#16a34a", "green"],
+                ["#f0c058", "amber"],
+                ["#e11d48", "rose"],
+                ["#e5e5e5", "light"],
+              ].map(([c, name]) => (
+                <Badge key={name} variant={v} accent={c}>
+                  {name}
+                </Badge>
+              ))}
+            </div>
+          ))}
         </Preview>
         <Preview title="With icon and as a link">
           <Badge variant="outline">
@@ -631,9 +652,16 @@ export const displayDocs: Doc[] = [
       surfaceProp,
       {
         name: "variant",
-        type: '"neutral" | "outline" | "primary" | "overlay"',
+        type: '"neutral" | "outline" | "primary" | "overlay" | "solid" | "soft"',
         default: '"neutral"',
-        description: "Visual style.",
+        description:
+          "Visual style. solid fills with the accent and picks black or white text for contrast; soft uses the accent for the text on a tint of it.",
+      },
+      {
+        name: "accent",
+        type: "string",
+        default: "var(--primary)",
+        description: "Colour for the solid and soft variants. Any CSS colour.",
       },
       {
         name: "render",
