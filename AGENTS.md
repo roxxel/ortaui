@@ -11,3 +11,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Commits
 
 Use Conventional Commits, `type(scope): summary` (e.g. `feat(accordion): animate the chevron`). See CONTRIBUTING.md for types, scopes and examples.
+
+## Pull requests
+
+If you create or help write a pull request, end its description with a line naming yourself, e.g. "Created with the help of Claude Code." See CONTRIBUTING.md.

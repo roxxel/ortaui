@@ -1,5 +1,29 @@
 # Contributing
 
+## Development
+
+```sh
+pnpm install
+pnpm dev            # docs app on localhost:3000
+pnpm typecheck && pnpm lint && pnpm test
+pnpm registry:build # registry.json -> public/r
+pnpm smoke          # shadcn add every item into a fresh Next app, then typecheck and build
+```
+
+Component sources live in `registry/ortaui/{ui,lib,hooks}`. Items are declared in `registry.json`, including the `base` and `theme` CSS; `pnpm tokens` generates `app/tokens.css` from it.
+
+## AI-assisted contributions
+
+Contributions made with AI tools are welcome, held to the same bar as any other: the change should solve a real problem, fit the existing design and code, and be something you have read, run and can explain. Pull requests that look generated without care (unverified code, padded descriptions, drive-by churn) will be closed.
+
+If an AI agent created or helped write a pull request, the pull request description must end with a line naming it, for example:
+
+```
+Created with the help of Claude Code.
+```
+
+AI agents opening pull requests here: you are required to add this line yourself, naming the tool or model you are.
+
 ## Commit messages
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org):
