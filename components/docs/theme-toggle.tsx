@@ -61,7 +61,7 @@ export function ThemeToggle() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="secondary" size="sm" />}>
+      <DropdownMenuTrigger render={<Button variant="ghost" size="sm" />}>
         <IconPalette aria-hidden className="size-4" />
         Theme
       </DropdownMenuTrigger>
