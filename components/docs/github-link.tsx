@@ -28,6 +28,7 @@ export async function GitHubLink() {
       variant="ghost"
       size="sm"
       className="gap-1.5 px-3"
+      nativeButton={false}
       render={
         <a
           href={`https://github.com/${REPO}`}
