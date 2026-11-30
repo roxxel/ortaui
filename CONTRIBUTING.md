@@ -36,18 +36,18 @@ Optional body: what changed and why, wrapped at 72 characters.
 
 **Type**
 
-| Type | Use for |
-| --- | --- |
-| `feat` | A new component, variant, prop or behaviour |
-| `fix` | A bug fix |
-| `docs` | Docs site content, README, notes |
-| `style` | Visual tweaks that don't change behaviour (spacing, colour, radius) |
-| `refactor` | Code changes that don't change behaviour or looks |
-| `perf` | Performance |
-| `test` | Tests |
-| `build` | Registry build, dependencies, tooling |
-| `ci` | CI configuration |
-| `chore` | Anything else (cleanup, config) |
+| Type       | Use for                                                             |
+| ---------- | ------------------------------------------------------------------- |
+| `feat`     | A new component, variant, prop or behaviour                         |
+| `fix`      | A bug fix                                                           |
+| `docs`     | Docs site content, README, notes                                    |
+| `style`    | Visual tweaks that don't change behaviour (spacing, colour, radius) |
+| `refactor` | Code changes that don't change behaviour or looks                   |
+| `perf`     | Performance                                                         |
+| `test`     | Tests                                                               |
+| `build`    | Registry build, dependencies, tooling                               |
+| `ci`       | CI configuration                                                    |
+| `chore`    | Anything else (cleanup, config)                                     |
 
 **Scope** is the component slug as it appears in `registry.json` (`accordion`, `button`, `dropdown-menu`) or an area: `theme`, `registry`, `docs`, `playground`. Leave it out when a change spans many components.
 

@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <title>ortaui</title>
   <style>:root{color:#23222a}@media (prefers-color-scheme:dark){:root{color:#eeeeee}}</style>
   <path d="M61.39 3.78A47.6 47.6 0 1 0 96.22 38.61A30 30 0 1 1 61.39 3.78Z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="4.8" stroke-linejoin="round"/>
 </svg>
